@@ -11,13 +11,27 @@
     <script src="https://unpkg.com/lucide@latest"></script>
     <link rel="stylesheet" href="styles.css">
 </head>
+
+<script type="speculationrules">
+{
+  "prefetch": [
+    {
+      "where": {
+        "href_matches": ["/team.html", "/story1.html", "/story2.html", "/story3.html"]
+      },
+      "eagerness": "moderate"
+    }
+  ]
+}
+</script>
+
 <body>
 
     <!-- NAVBAR -->
     <header class="header">
         <div class="container nav-container">
             <a href="index.html" class="navbar-logo">
-                <img src="featuresphotos/mjolnirLogotext.png" alt="Project Mjolnir" class="navbar-logo-img">
+                <img src="featuresphotos/ProjectMjolnirLogoWebv2.svg" alt="Project Mjolnir" class="navbar-logo-img">
             </a>
 
             <nav class="nav-links">
@@ -196,116 +210,94 @@
                 </div>
             </div>
 
-            <!-- MOBILE FEATURES FOOTER CONTROLS & PROGRESS BAR -->
-            <div class="features-footer-controls">
-                <div class="features-progress-container">
-                    <div class="features-progress-bar" id="featuresProgressBar"></div>
+            <!-- MOBILE FEATURES FOOTER CONTROLS & DOTS -->
+            <div class="features-footer-controls carousel-controls">
+                <button class="scroll-btn" onclick="prevHotspot()" aria-label="Scroll left">
+                    <i data-lucide="chevron-left"></i>
+                </button>
+                <div class="carousel-dots" id="featuresDots">
+                    <button class="carousel-dot active" onclick="selectHotspot(1)" aria-label="Feature 1"></button>
+                    <button class="carousel-dot" onclick="selectHotspot(2)" aria-label="Feature 2"></button>
+                    <button class="carousel-dot" onclick="selectHotspot(3)" aria-label="Feature 3"></button>
+                    <button class="carousel-dot" onclick="selectHotspot(4)" aria-label="Feature 4"></button>
                 </div>
-                <div class="features-scroll-btns">
-                    <button class="scroll-btn" onclick="prevHotspot()" aria-label="Scroll left">
-                        <i data-lucide="chevron-left"></i>
-                    </button>
-                    <button class="scroll-btn" onclick="nextHotspot()" aria-label="Scroll right">
-                        <i data-lucide="chevron-right"></i>
-                    </button>
-                </div>
+                <button class="scroll-btn" onclick="nextHotspot()" aria-label="Scroll right">
+                    <i data-lucide="chevron-right"></i>
+                </button>
             </div>
         </div>
     </section>
 
-    <!-- SCROLLABLE INTERACTIVE TIMELINE SECTION -->
-    <section id="process" class="timeline-section">
-        <div class="timeline-sticky-wrapper">
-            <div class="container">
-                <div class="section-header" style="margin-bottom: 0;">
-                    <div class="section-header-content">
-                        <span class="badge">Milestones</span>
-                        <h2 class="section-title">Development <span class="text-accent">Timeline</span></h2>
+    <!-- DEVELOPMENT TIMELINE SECTION -->
+    <section id="process" class="section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-header-content">
+                    <span class="badge">Milestones</span>
+                    <h2 class="section-title">Development <span class="text-accent">Timeline</span></h2>
+                </div>
+            </div>
+
+            <div class="timeline-track" id="timelineTrack">
+                <div class="timeline-card">
+                    <img src="./galleryphotos/20230621_175307.JPEG" class="timeline-card-image" alt="Biking at NYU Abu Dhabi">
+                    <div class="timeline-card-body">
+                        <div>
+                            <span class="badge">2023</span>
+                            <h3 class="timeline-card-title">Breaking Barriers Internationally</h3>
+                            <p class="timeline-card-desc">Our bikes built at NYU in NYC, Abu Dhabi and in Shanghai were the first adaptive mountain bikes not only to exist at those locations but also to be ridden there.</p>
+                        </div>
                     </div>
                 </div>
 
-                <div class="timeline-nav-wrapper">
-                    <div class="timeline-line-bg"></div>
-                    <div class="timeline-line-progress" id="timelineProgressBar"></div>
-                    <div class="timeline-nodes">
-                        <button class="timeline-node active" onclick="scrollToPhase(0)">
-                            <div class="timeline-node-circle">01</div>
-                        </button>
-                        <button class="timeline-node" onclick="scrollToPhase(1)">
-                            <div class="timeline-node-circle">02</div>
-                        </button>
-                        <button class="timeline-node" onclick="scrollToPhase(2)">
-                            <div class="timeline-node-circle">03</div>
-                        </button>
-                        <button class="timeline-node" onclick="scrollToPhase(3)">
-                            <div class="timeline-node-circle">04</div>
-                        </button>
+                <div class="timeline-card">
+                    <img src="./featuresphotos/singletrackaward.webp" class="timeline-card-image" alt="Singletrack Magazine Award">
+                    <div class="timeline-card-body">
+                        <div>
+                            <span class="badge">2024</span>
+                            <h3 class="timeline-card-title">Making Waves in the MTB Community</h3>
+                            <p class="timeline-card-desc">Working with several adaptive sports organisations in the US, Project Mjolnir was named by Singletrack Magazines most innovative product of the year award.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-card">
+                    <img src="./galleryphotos/noelBike.jpg" class="timeline-card-image" alt="Noel Joyce Riding Mjolnir">
+                    <div class="timeline-card-body">
+                        <div>
+                            <span class="badge">2025</span>
+                            <h3 class="timeline-card-title">Mjolnir Bikes For All</h3>
+                            <p class="timeline-card-desc">Project Mjolnir bikes were raced at the Slieve Bloom MTB festival in Ireland. The barrier to entry into the sport is the technology and making this affordable allowed people with disabilities from Ireland to be able to compete in the first ever adaptive mountain bike race to be held there, essentially establishing the sport in the country. The team also won the NYU Tandon Research excellence exhibit award.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-card">
+                    <img src="./galleryphotos/IMG_8294.jpeg" class="timeline-card-image" alt="Project Mjolnir at NYU Tandon">
+                    <div class="timeline-card-body">
+                        <div>
+                            <span class="badge">2026</span>
+                            <h3 class="timeline-card-title">Ever-Expanding Movement</h3>
+                            <p class="timeline-card-desc">The project is on track to reach 40 bikes built. The effort and work of the staff and students at NYU over the project's history has enabled this incredible goal to be achieved. The team also began design, development and deployment of the smaller version of the bike as well as several smaller projects established to address the diverse needs of those with different types of disability.</p>
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <div class="timeline-track-container" id="timelineTrackContainer">
-                <div class="timeline-track" id="timelineTrack">
-                    <div class="timeline-card-wrapper">
-                        <div class="timeline-card">
-                            <div class="timeline-grid">
-                                <div>
-                                    <span class="badge">2023</span>
-                                    <h3 class="timeline-card-title">Breaking Barriers Internationally</h3>
-                                    <p class="text-muted timeline-card-desc">Our bikes built at NYU in NYC, Abu Dhabi and in Shanghai were the first adaptive mountain bikes not only to exist at those locations but also to be ridden there.</p>
-                                </div>
-                                <div class="timeline-card-image-wrap">
-                                    <img src="./galleryphotos/20230621_175307.JPEG" class="timeline-card-image" alt="Biking at NYU Abu Dhabi">
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="timeline-card-wrapper">
-                        <div class="timeline-card">
-                            <div class="timeline-grid">
-                                <div>
-                                    <span class="badge">2024</span>
-                                    <h3 class="timeline-card-title">Making Waves in the MTB Community</h3>
-                                    <p class="text-muted timeline-card-desc">Working with several adaptive sports organisations in the US, Project Mjolnir was named by Singletrack Magazines most innovative product of the year award.</p>
-                                </div>
-                                <div class="timeline-card-image-wrap">
-                                    <img src="./featuresphotos/singletrackaward.webp" class="timeline-card-image" alt="Singletrack Magazine Award">
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="timeline-card-wrapper">
-                        <div class="timeline-card">
-                            <div class="timeline-grid">
-                                <div>
-                                    <span class="badge">2025</span>
-                                    <h3 class="timeline-card-title">Mjolnir Bikes For All</h3>
-                                    <p class="text-muted timeline-card-desc">Project Mjolnir bikes were raced at the Slieve Bloom MTB festival in Ireland. The barrier to entry into the sport is the technology and making this affordable allowed people with disabilities from Ireland to be able to compete in the first ever adaptive mountain bike race to be held there, essentially establishing the sport in the country. The team also won the NYU Tandon Research excellence exhibit award.</p>
-                                </div>
-                                <div class="timeline-card-image-wrap">
-                                    <img src="./galleryphotos/noelBike.jpg" class="timeline-card-image" alt="Noel Joyce Riding Mjolnir">
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="timeline-card-wrapper">
-                        <div class="timeline-card">
-                            <div class="timeline-grid">
-                                <div>
-                                    <span class="badge">2026</span>
-                                    <h3 class="timeline-card-title">Ever-Expanding Movement</h3>
-                                    <p class="text-muted timeline-card-desc">The project is on track to reach 40 bikes built. The effort and work of the staff and students at NYU over the project's history has enabled this incredible goal to be achieved. The team also began design, development and deployment of the smaller version of the bike as well as several smaller projects established to address the diverse needs of those with different types of disability.</p>
-                                </div>
-                                <div class="timeline-card-image-wrap">
-                                    <img src="./galleryphotos/IMG_8294.jpeg" class="timeline-card-image" alt="Project Mjolnir at NYU Tandon">
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+            <!-- TIMELINE FOOTER CONTROLS & DOTS -->
+            <div class="timeline-footer-controls carousel-controls">
+                <button class="scroll-btn" onclick="scrollTimeline(-1)" aria-label="Scroll left">
+                    <i data-lucide="chevron-left"></i>
+                </button>
+                <div class="carousel-dots" id="timelineDots">
+                    <button class="carousel-dot active" onclick="scrollToTimeline(0)" aria-label="Milestone 1"></button>
+                    <button class="carousel-dot" onclick="scrollToTimeline(1)" aria-label="Milestone 2"></button>
+                    <button class="carousel-dot" onclick="scrollToTimeline(2)" aria-label="Milestone 3"></button>
+                    <button class="carousel-dot" onclick="scrollToTimeline(3)" aria-label="Milestone 4"></button>
                 </div>
+                <button class="scroll-btn" onclick="scrollTimeline(1)" aria-label="Scroll right">
+                    <i data-lucide="chevron-right"></i>
+                </button>
             </div>
         </div>
     </section>
@@ -364,19 +356,19 @@
                 </a>
             </div>
 
-            <!-- STORIES FOOTER CONTROLS & PROGRESS BAR -->
-            <div class="stories-footer-controls">
-                <div class="stories-progress-container">
-                    <div class="stories-progress-bar" id="storiesProgressBar"></div>
+            <!-- STORIES FOOTER CONTROLS & DOTS -->
+            <div class="stories-footer-controls carousel-controls">
+                <button class="scroll-btn" onclick="scrollStories(-1)" aria-label="Scroll left">
+                    <i data-lucide="chevron-left"></i>
+                </button>
+                <div class="carousel-dots" id="storiesDots">
+                    <button class="carousel-dot active" onclick="scrollToStory(0)" aria-label="Story 1"></button>
+                    <button class="carousel-dot" onclick="scrollToStory(1)" aria-label="Story 2"></button>
+                    <button class="carousel-dot" onclick="scrollToStory(2)" aria-label="Story 3"></button>
                 </div>
-                <div class="stories-scroll-btns">
-                    <button class="scroll-btn" onclick="scrollStories(-1)" aria-label="Scroll left">
-                        <i data-lucide="chevron-left"></i>
-                    </button>
-                    <button class="scroll-btn" onclick="scrollStories(1)" aria-label="Scroll right">
-                        <i data-lucide="chevron-right"></i>
-                    </button>
-                </div>
+                <button class="scroll-btn" onclick="scrollStories(1)" aria-label="Scroll right">
+                    <i data-lucide="chevron-right"></i>
+                </button>
             </div>
         </div>
     </section>
